@@ -1,0 +1,36 @@
+[Unit]
+Description=HIPERAPPS - app integrado ao portal (homologacao)
+After=network.target hiperapps-msx-homolog.service
+Requires=hiperapps-msx-homolog.service
+
+[Service]
+Type=simple
+User=hatvapphom
+Group=hatvapphom
+WorkingDirectory=/opt/hiperapps-app-integrado-homolog
+Environment=HIPER_PORTAL_API=http://127.0.0.1:18999
+Environment=HIPER_PORTAL_PUBLIC_URL=https://ativar.hiperapps.online
+Environment=HIPER_LOCAL_PROXY=1
+Environment=HIPER_PUBLIC_URL=https://player.hiperapps.online
+Environment=HIPER_DB=/var/lib/hiperapps-app-integrado-homolog/app.sqlite3
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/python3 -B /opt/hiperapps-app-integrado-homolog/server.py --host 127.0.0.1 --port 19001
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/hiperapps-app-integrado-homolog
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+MemoryMax=768M
+
+[Install]
+WantedBy=multi-user.target

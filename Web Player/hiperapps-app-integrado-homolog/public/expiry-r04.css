@@ -1,0 +1,12 @@
+
+.hp-r04-expiry{position:fixed;inset:0;z-index:40;background:#10080b;color:white;overflow:hidden;font-family:Arial,sans-serif;}
+.hp-r04-expiry .expiry-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;}
+.hp-r04-expiry .expiry-value,.hp-r04-expiry .expiry-message,.hp-r04-expiry .expiry-heading{position:absolute;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;text-align:center;box-sizing:border-box;}
+.hp-r04-expiry .expiry-mac{left:52%;top:53.4%;width:26.4%;height:6%;font-size:2.55vw;background:linear-gradient(110deg,#1b1719,#211a1d);}
+.hp-r04-expiry .expiry-key{left:52%;top:63.8%;width:15%;height:6%;font-size:2.55vw;background:linear-gradient(110deg,#1b1719,#211a1d);}
+.hp-r04-expiry .expiry-heading{left:27.6%;top:27.2%;width:53.4%;height:8.7%;font-size:3.0vw;background:linear-gradient(110deg,#a50c13,#6c0b10);border-radius:1vw;}
+.hp-r04-expiry .expiry-message{left:16.5%;top:39.7%;width:67%;height:7%;font-size:2.35vw;background:linear-gradient(90deg,#211012,#1b1013);font-weight:400;}
+.hp-r04-expiry .expiry-action{position:absolute;left:23.1%;top:75.6%;width:53.8%;height:10.8%;border:0;background:transparent;border-radius:2vw;cursor:pointer;}
+.hp-r04-expiry .expiry-action:focus{outline:4px solid white;outline-offset:3px;}
+.hp-r04-expiry .expiry-logo{position:absolute;left:30.7%;top:2.7%;width:38.8%;height:15.4%;object-fit:contain;background:#090c11;}
+.hp-r04-expiry .expiry-logo[hidden]{display:none;}

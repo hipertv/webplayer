@@ -1,0 +1,23 @@
+#hb-launcher[hidden],#hb-business [hidden]{display:none!important}#hb-launcher{position:fixed;right:22px;bottom:22px;z-index:9999;background:#d71a40;color:white;border:1px solid #ff5370;border-radius:10px;padding:13px 19px;font:700 15px system-ui;box-shadow:0 6px 25px #0008;cursor:pointer}#hb-business{width:min(1280px,96vw);max-width:96vw;height:94vh;max-height:94vh;padding:0;background:#10090e;color:#f9f0f4;border:1px solid #87364c;border-radius:17px;overflow:auto;font:15px system-ui;box-sizing:border-box;color-scheme:dark}#hb-business::backdrop{background:#000b}#hb-business *{box-sizing:border-box}#hb-business .hb-head{position:sticky;top:0;background:#190e15;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:19px 3%;border-bottom:1px solid #6b2e40}#hb-business .hb-head strong{font-size:22px}#hb-business .hb-head span{color:#ff4a62}#hb-business .hb-body{padding:25px 3%}#hb-business h1{font-size:28px;margin:12px 0}#hb-business h2{font-size:20px}#hb-business p{color:#d3c1ca}#hb-business .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}#hb-business .metric{background:#25131e;border:1px solid #592b40;padding:20px;border-radius:12px}#hb-business .metric strong{display:block;font-size:25px}#hb-business small{color:#c7b6c0}#hb-business nav,#hb-business form{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:20px 0}#hb-business form{background:#21131d;padding:17px;border-radius:12px}#hb-business label{display:grid;gap:7px;color:#ead8e2;font-size:13px}#hb-business input,#hb-business select,#hb-business button{background:#140c13;color:#fff;border:1px solid #784156;border-radius:8px;padding:10px;font:inherit}#hb-business button{background:#a91a3b;font-weight:700;cursor:pointer}#hb-business button:disabled{opacity:.55;cursor:wait}#hb-business :focus-visible,#hb-launcher:focus-visible{outline:2px solid #fff;outline-offset:3px}#hb-business .scroll{overflow:auto}#hb-business table{width:100%;border-collapse:collapse;text-align:left}#hb-business td,#hb-business th{padding:13px;border-bottom:1px solid #462337;white-space:nowrap}#hb-business th{color:#f8b7c8}#hb-business #hb-message{color:#ffb3c3;white-space:pre-wrap}@media(max-width:600px){#hb-business .hb-head{flex-wrap:wrap}#hb-business .hb-head strong{font-size:18px}#hb-launcher{bottom:14px;right:14px}}
+/* HIPERAPPS R09: hierarchy management. Scoped to the business panel. */
+#hb-business .hb-actions{display:flex;flex-wrap:wrap;gap:6px;max-width:390px}
+#hb-business .hb-actions button{padding:7px 10px;font-size:13px}
+#hb-business .hb-secondary{background:#291620;border-color:#784156}
+#hb-business .hb-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:18px 0}
+#hb-business .hb-toolbar label{display:flex;align-items:center;gap:8px}
+#hb-business .hb-toolbar input[type=search]{flex:1;min-width:190px;max-width:420px}
+#hb-business .hb-toolbar input[type=checkbox]{width:18px;height:18px}
+#hb-business .hb-badge{display:inline-block;border-radius:20px;padding:5px 9px;font-size:12px;background:#3f2733;white-space:normal}
+#hb-business .hb-active{background:#153d30;color:#a8ffd1}
+#hb-business .hb-inactive{background:#442435;color:#ffc5d7}
+#hb-business #hb-editor{border:1px solid #cf5076;border-radius:12px;padding:16px;background:#28121e;scroll-margin-top:90px}
+#hb-business #hb-editor>input{width:min(100%,760px);margin-right:8px}
+#hb-business .hb-form-section>p{font-size:13px;max-width:900px;line-height:1.5}
+#hb-business .hb-form-section form{margin-top:12px}
+#hb-business nav button[aria-current=page]{background:#d52450;border-color:#ff8ca6;box-shadow:0 0 0 1px #ff8ca6}
+#hb-business td:last-child{white-space:normal;min-width:180px}
+#hb-business #hb-message:not(:empty){padding:12px;border:1px solid #85425d;border-radius:9px;background:#281621}
+#hb-business form input,#hb-business form select{max-width:100%;min-width:150px}
+#hb-business form label{max-width:100%;flex:1 1 180px}
+#hb-business .hb-invitation-form{max-width:570px;margin:5vh auto;display:grid}
+@media(max-width:600px){#hb-business .hb-body{padding:18px 4%}#hb-business form{padding:12px}#hb-business .hb-actions{min-width:190px}#hb-business .metric{padding:13px}#hb-business .metric strong{font-size:20px}}

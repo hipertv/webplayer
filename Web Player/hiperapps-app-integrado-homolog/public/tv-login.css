@@ -1,0 +1,168 @@
+/* Each control uses its own cutout of the supplied 1672 × 941 artwork.
+   Position and scale all controls together for TV resolutions and overscan. */
+.hp-tv-access {
+  position: fixed; left: 0; top: 0; right: 0; bottom: 0; z-index: 30;
+  display: block; margin: 0; overflow: hidden; background: #050304;
+  color: #fff; font: normal 38px/1.15 Arial, sans-serif; outline: none;
+}
+.hp-tv-access .hp-tv-scene {
+  --hp-tv-art: url("/tv-login-art.png?v=HIPER-PLAYER-R03");
+  width: 1672px; height: 941px; position: absolute; left: 0; top: 0;
+  transform-origin: 0 0; transform: scale(var(--hp-tv-scale, 1));
+  background: black var(--hp-tv-art) no-repeat 0 0;
+  overflow: hidden; color: white; text-align: left;
+}
+.hp-tv-access .hp-tv-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  clip: rect(0,0,0,0); overflow: hidden; white-space: nowrap; border: 0;
+}
+.hp-tv-access output {
+  position: absolute; display: flex; align-items: center; justify-content: center;
+  padding: 0; margin: 0; color: white; font-family: Arial, sans-serif;
+  white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1;
+}
+.hp-tv-access .hp-tv-mac {
+  left: 1173px; top: 103px; width: 370px; height: 54px;
+  font-size: 40px; font-weight: 500;
+}
+.hp-tv-access .hp-tv-key {
+  left: 1354px; top: 191px; width: 192px; height: 57px;
+  font-size: 42px; font-weight: 700;
+}
+.hp-tv-access .hp-tv-widget {
+  position: absolute; left: 828px; display: block; width: 764px;
+  min-width: 0; min-height: 0; border: 0; padding: 0; margin: 0; border-radius: 0;
+  transform: none; box-shadow: none; outline: 0; opacity: 1;
+  background-color: transparent; background-image: var(--hp-tv-art); background-repeat: no-repeat;
+  font: inherit; color: white; appearance: none; -webkit-appearance: none;
+}
+.hp-tv-access .hp-tv-code { top: 285px; height: 95px; background-position: 0 -941px; }
+.hp-tv-access .hp-tv-user { top: 380px; height: 94px; background-position: 0 -1036px; }
+.hp-tv-access .hp-tv-password { top: 474px; height: 98px; background-position: 0 -1130px; }
+.hp-tv-access .hp-tv-enter { top: 572px; height: 156px; background-position: 0 -1228px; cursor: pointer; }
+.hp-tv-access .hp-tv-activation { top: 728px; height: 99px; background-position: 0 -1384px; cursor: pointer; }
+.hp-tv-access .hp-tv-widget input {
+  box-sizing: border-box; position: absolute; left: 15px; right: 24px; top: 9px; bottom: 7px;
+  width: 725px; min-width: 0; height: auto; margin: 0; padding: 0 20px 0 162px;
+  color: #fff; caret-color: #fff; font: normal 39px/1.12 Arial, sans-serif;
+  text-align: left; letter-spacing: normal; text-transform: none; text-indent: 0;
+  background: transparent; border: 0; box-shadow: none; outline: none;
+  border-radius: 48px; appearance: none; -webkit-appearance: none;
+}
+.hp-tv-access .hp-tv-password input { width: 591px; }
+.hp-tv-access .hp-tv-widget input::placeholder { color: transparent; opacity: 0; }
+.hp-tv-access .hp-tv-widget input:focus::placeholder { color: #eee; opacity: 1; }
+.hp-tv-access .hp-tv-widget input::-ms-reveal { display: none; }
+.hp-tv-access .hp-tv-caption, .hp-tv-access .hp-tv-eye-masked {
+  display: block; position: absolute; pointer-events: none; background: var(--hp-tv-art) no-repeat;
+}
+.hp-tv-access .hp-tv-code .hp-tv-caption {
+  left: 172px; top: 26px; width: 370px; height: 48px; background-position: -800px -941px;
+}
+.hp-tv-access .hp-tv-user .hp-tv-caption {
+  left: 172px; top: 22px; width: 178px; height: 46px; background-position: -800px -1001px;
+}
+.hp-tv-access .hp-tv-password .hp-tv-caption {
+  left: 173px; top: 20px; width: 142px; height: 47px; background-position: -800px -1061px;
+}
+.hp-tv-access input:not(:placeholder-shown) + .hp-tv-caption,
+.hp-tv-access input:focus + .hp-tv-caption { display: none; }
+.hp-tv-access .hp-tv-eye {
+  box-sizing: border-box; position: absolute; left: 1439px; top: 486px; width: 107px; height: 68px;
+  background: transparent; color: white; border: 0; min-width: 0; min-height: 0;
+  margin: 0; padding: 0; border-radius: 28px; outline: none; box-shadow: none; cursor: pointer;
+}
+.hp-tv-access .hp-tv-eye-masked {
+  left: 22px; top: 8px; width: 72px; height: 54px; background-position: -800px -1121px;
+}
+.hp-tv-access .hp-tv-eye svg { width: 65px; height: 50px; display: none; margin: auto; }
+.hp-tv-access .hp-tv-eye[aria-pressed=true] svg { display: block; }
+.hp-tv-access .hp-tv-eye[aria-pressed=true] .hp-tv-eye-masked { display: none; }
+.hp-tv-access .hp-tv-widget input:focus, .hp-tv-access .hp-tv-eye:focus {
+  box-shadow: inset 0 0 0 4px #fff, 0 0 12px #f72b38;
+}
+.hp-tv-access .hp-tv-enter:focus::after, .hp-tv-access .hp-tv-activation:focus::after {
+  content: ""; position: absolute; left: 16px; right: 22px; top: 13px; bottom: 17px;
+  border-radius: 66px; border: 4px solid white; pointer-events: none;
+}
+.hp-tv-access .hp-tv-activation:focus::after { left: 68px; right: 74px; top: 7px; bottom: 9px; }
+.hp-tv-access .hp-tv-busy { display: none; }
+.hp-tv-access .hp-tv-enter:disabled .hp-tv-busy {
+  position: absolute; display: flex; justify-content: center; align-items: center;
+  top: 19px; bottom: 23px; left: 47px; right: 51px; border-radius: 60px;
+  background: linear-gradient(#f02820, #b11711 48%, #710800);
+  font: bold 48px/1 Arial, sans-serif; color: white;
+}
+.hp-tv-access .hp-tv-feedback {
+  position: absolute; left: 765px; right: 19px; top: 874px; margin: 0;
+  padding: 5px 14px; color: #fff; background: rgba(25,2,4,.95);
+  border-radius: 9px; font: normal 23px/1.13 Arial, sans-serif; text-align: center;
+  overflow-wrap: anywhere;
+}
+.hp-tv-access .hp-tv-feedback:empty { display: none; }
+
+.hp-tv-backdrop, .hp-tv-logo { position:absolute; pointer-events:none; }
+.hp-tv-backdrop { top:0; left:0; width:100%; height:100%; }
+.hp-tv-logo img { width:100%; height:100%; display:block; object-fit:contain; }
+.hp-tv-access .hp-tv-logo[hidden],
+.hp-tv-access .hp-tv-panel,.hp-tv-access .hp-tv-mac-label,.hp-tv-access .hp-tv-key-label { display:none; }
+.hp-tv-canvas-ready .hp-tv-scene,.hp-tv-background-custom .hp-tv-scene { background:none; }
+
+/* On a custom wall, the form is drawn independently of the original art. */
+.hp-tv-access.hp-tv-background-custom {
+  background:#17080b var(--hp-tv-background) center center / cover no-repeat;
+}
+.hp-tv-background-custom .hp-tv-backdrop { display:none; }
+.hp-tv-background-custom .hp-tv-panel {
+  position:absolute; display:block; left:794px; top:39px; width:826px; height:825px; box-sizing:border-box;
+  border:4px solid #ffc7c9; border-radius:69px;
+  background:linear-gradient(150deg,rgba(27,5,8,.95),rgba(8,4,8,.93));
+  box-shadow:0 0 5px 2px #fff,0 0 15px 5px #ee1a33,inset 0 0 15px #cc172a;
+}
+.hp-tv-background-custom .hp-tv-mac-label,.hp-tv-background-custom .hp-tv-key-label {
+  box-sizing:border-box; position:absolute; left:844px; width:730px; height:84px; display:flex;
+  align-items:center; padding:0 0 0 56px; border:2px solid #e98a94; border-radius:19px;
+  color:#fff; background:linear-gradient(#3a1920,#10090d 35%,#1b0b10 75%,#331117); font-size:36px;
+}
+.hp-tv-background-custom .hp-tv-mac-label { top:88px; }
+.hp-tv-background-custom .hp-tv-key-label { top:181px; }
+.hp-tv-background-custom .hp-tv-widget {
+  box-sizing:border-box; background-image:none; border-radius:50px; border:2px solid #ffaab2;
+  background-color:#190c11; box-shadow:inset 0 0 20px #762330; left:844px; width:730px;
+}
+.hp-tv-background-custom .hp-tv-code { top:296px; height:79px; }
+.hp-tv-background-custom .hp-tv-user { top:389px; height:79px; }
+.hp-tv-background-custom .hp-tv-password { top:482px; height:79px; }
+.hp-tv-background-custom .hp-tv-caption { display:none; }
+.hp-tv-background-custom .hp-tv-widget input {
+  top:0; bottom:0; left:0; right:0; width:100%; height:100%; padding:0 35px 0 92px;
+}
+.hp-tv-background-custom .hp-tv-password input { width:594px; }
+.hp-tv-background-custom .hp-tv-widget input::placeholder { color:#eee; opacity:1; }
+.hp-tv-background-custom .hp-tv-code::before,.hp-tv-background-custom .hp-tv-user::before,.hp-tv-background-custom .hp-tv-password::before {
+  content:""; position:absolute; left:38px; top:26px; width:22px; height:22px;
+  box-sizing:border-box; border:4px solid #ff5867; border-radius:50%; pointer-events:none;
+}
+.hp-tv-background-custom .hp-tv-user::before { top:19px; height:18px; width:18px; }
+.hp-tv-background-custom .hp-tv-user::after {
+  content:""; position:absolute; left:31px; top:42px; height:15px; width:32px; border-radius:24px 24px 4px 4px; background:#ff5867; pointer-events:none;
+}
+.hp-tv-background-custom .hp-tv-password::before { top:22px; width:22px; height:24px; border-radius:14px 14px 0 0; }
+.hp-tv-background-custom .hp-tv-password::after { content:""; position:absolute; left:32px; top:36px; width:34px; height:23px; border-radius:4px; background:#ff5867; pointer-events:none; }
+.hp-tv-background-custom .hp-tv-eye-masked { display:none; }
+.hp-tv-background-custom .hp-tv-eye svg { display:block; }
+.hp-tv-background-custom .hp-tv-eye[aria-pressed=false]::after {
+  content:""; position:absolute; left:20px; top:32px; width:69px; height:4px; transform:rotate(36deg); background:#fff; box-shadow:0 2px 0 #190c11;
+}
+.hp-tv-background-custom .hp-tv-enter {
+  top:585px; height:125px; border-radius:70px;
+  background:linear-gradient(#ff302e,#cf0920 42%,#960819 75%,#d41924); box-shadow:0 0 18px #b8182c;
+}
+.hp-tv-background-custom .hp-tv-enter .hp-tv-sr,.hp-tv-background-custom .hp-tv-activation .hp-tv-sr {
+  position:static; display:block; width:auto; height:auto; margin:0; clip:auto; overflow:visible; color:white;
+  text-align:center; font:700 64px/1 Arial,sans-serif; text-transform:uppercase;
+}
+.hp-tv-background-custom .hp-tv-activation { top:737px; height:78px; display:flex; align-items:center; justify-content:center; text-decoration:none; }
+.hp-tv-background-custom .hp-tv-activation .hp-tv-sr { font:400 37px/1.1 Arial,sans-serif; text-transform:none; }
+.hp-tv-background-custom .hp-tv-enter:disabled .hp-tv-sr { visibility:hidden; }
+.hp-tv-background-custom .hp-tv-enter:focus::after,.hp-tv-background-custom .hp-tv-activation:focus::after { inset:3px; }
